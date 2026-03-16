@@ -2,6 +2,7 @@ import AccuracyRanking from "./components/AccuracyRanking";
 import ForecastCard from "./components/ForecastCard";
 import HistoryChart from "./components/HistoryChart";
 import SourceComparison from "./components/SourceComparison";
+import StabilityCard from "./components/StabilityCard";
 import { useWeatherData } from "./hooks/useWeatherData";
 
 function LastUpdated({ iso }: { iso: string | undefined }) {
@@ -21,7 +22,7 @@ function LastUpdated({ iso }: { iso: string | undefined }) {
 }
 
 export default function App() {
-  const { today, tomorrow, sources, accuracy, history, loading, error } =
+  const { today, tomorrow, sources, accuracy, history, stability, loading, error } =
     useWeatherData();
 
   const lastUpdate = today?.updated_at ?? tomorrow?.updated_at;
@@ -86,8 +87,13 @@ export default function App() {
         </div>
       </section>
 
-      {/* History chart */}
+      {/* Stability analysis */}
       <section className="mt-6 animate-slide-up" style={{ animationDelay: "0.45s" }}>
+        <StabilityCard data={stability} />
+      </section>
+
+      {/* History chart */}
+      <section className="mt-6 animate-slide-up" style={{ animationDelay: "0.55s" }}>
         <HistoryChart data={history} />
       </section>
 

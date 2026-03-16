@@ -4,6 +4,7 @@ import type {
   ForecastData,
   HistoryData,
   SourcesData,
+  StabilityData,
 } from "../types";
 
 const BASE = "/api";
@@ -31,4 +32,10 @@ export const api = {
     get<HistoryData>(`/history?city=${city}&days=${days}`),
 
   cities: () => get<{ cities: CityInfo[] }>("/cities"),
+
+  stability: (city = "shanghai", forecastTemp?: number) => {
+    let path = `/stability?city=${city}`;
+    if (forecastTemp != null) path += `&forecast_temp=${forecastTemp}`;
+    return get<StabilityData>(path);
+  },
 };

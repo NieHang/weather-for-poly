@@ -5,6 +5,7 @@ import type {
   ForecastData,
   HistoryData,
   SourcesData,
+  StabilityData,
 } from "../types";
 
 export function useWeatherData(city = "shanghai") {
@@ -13,6 +14,7 @@ export function useWeatherData(city = "shanghai") {
   const [sources, setSources] = useState<SourcesData | null>(null);
   const [accuracy, setAccuracy] = useState<AccuracyData | null>(null);
   const [history, setHistory] = useState<HistoryData | null>(null);
+  const [stability, setStability] = useState<StabilityData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,6 +39,10 @@ export function useWeatherData(city = "shanghai") {
           setAccuracy(a);
           setHistory(h);
         }
+
+        const ft = tm.method !== "none" ? tm.predicted_max_temp : undefined;
+        const stab = await api.stability(city, ft).catch(() => null);
+        if (!cancelled && stab) setStability(stab);
       } catch (e) {
         if (!cancelled) setError(String(e));
       } finally {
@@ -52,5 +58,5 @@ export function useWeatherData(city = "shanghai") {
     };
   }, [city]);
 
-  return { today, tomorrow, sources, accuracy, history, loading, error };
+  return { today, tomorrow, sources, accuracy, history, stability, loading, error };
 }

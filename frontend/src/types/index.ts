@@ -47,3 +47,26 @@ export interface CityInfo {
   lat: number;
   lon: number;
 }
+
+export interface DayToDayVolatility {
+  mean_abs_change: number;
+  max_change: number;
+  pct_above_3c: number;
+  pct_above_5c: number;
+}
+
+export interface StabilityData {
+  city: string;
+  target_month: number;
+  target_day: number;
+  mean: number;
+  std_dev: number;
+  min_temp: number;
+  max_temp: number;
+  percentiles: Record<string, number>;
+  day_to_day_volatility: DayToDayVolatility;
+  deviation_probabilities: Record<string, number>;
+  stability_rating: "low" | "medium" | "high";
+  sample_count: number;
+  forecast_temp: number | null;
+}
